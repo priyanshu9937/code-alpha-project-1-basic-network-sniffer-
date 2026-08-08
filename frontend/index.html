@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Network Sniffer Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <header>
+          <h1>Network Sniffer</h1>
+          <p>Live packet capture and analysis</p>
+        </header>
+
+        <section class="panel">
+          <h2>Interface</h2>
+          <select id="interface-select"></select>
+          <button id="start-button">Start</button>
+          <button id="stop-button">Stop</button>
+          <button id="clear-button">Clear</button>
+          <button id="pause-button">Pause</button>
+        </section>
+
+        <section class="panel">
+          <h2>Filters</h2>
+          <label>Protocol</label>
+          <select id="filter-protocol">
+            <option value="">All</option>
+            <option value="TCP">TCP</option>
+            <option value="UDP">UDP</option>
+            <option value="ICMP">ICMP</option>
+            <option value="DNS">DNS</option>
+            <option value="ARP">ARP</option>
+            <option value="HTTP">HTTP</option>
+            <option value="HTTPS">HTTPS</option>
+          </select>
+          <label>Source IP</label>
+          <input id="filter-source-ip" placeholder="192.168.0.1" />
+          <label>Destination IP</label>
+          <input id="filter-destination-ip" placeholder="192.168.0.1" />
+          <label>Source Port</label>
+          <input id="filter-source-port" type="number" min="0" />
+          <label>Destination Port</label>
+          <input id="filter-destination-port" type="number" min="0" />
+          <label>Min size</label>
+          <input id="filter-min-size" type="number" min="0" />
+          <label>Max size</label>
+          <input id="filter-max-size" type="number" min="0" />
+          <button id="apply-filter-button">Apply Filter</button>
+        </section>
+
+        <section class="panel">
+          <h2>Export</h2>
+          <button id="export-csv">Export CSV</button>
+          <button id="export-json">Export JSON</button>
+          <button id="refresh-button">Refresh Interfaces</button>
+        </section>
+      </aside>
+
+      <main class="dashboard">
+        <header class="top-bar">
+          <div>
+            <span id="connection-status">Disconnected</span>
+          </div>
+          <div id="capture-state">Stopped</div>
+        </header>
+
+        <section class="stats-grid">
+          <article class="stat-card">
+            <span>Total Packets</span>
+            <strong id="stat-packets">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Total Bytes</span>
+            <strong id="stat-bytes">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Packets / sec</span>
+            <strong id="stat-pps">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>TCP</span>
+            <strong id="stat-tcp">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>UDP</span>
+            <strong id="stat-udp">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>ICMP</span>
+            <strong id="stat-icmp">0</strong>
+          </article>
+        </section>
+
+        <section class="charts-row">
+          <div class="chart-card">
+            <h3>Protocol Distribution</h3>
+            <canvas id="protocol-chart"></canvas>
+          </div>
+          <div class="chart-card">
+            <h3>Traffic Over Time</h3>
+            <canvas id="traffic-chart"></canvas>
+          </div>
+        </section>
+
+        <section class="tables-row">
+          <div class="table-card">
+            <h3>Live Packets</h3>
+            <input id="search-packets" placeholder="Search source or destination" />
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Timestamp</th>
+                    <th>Src IP</th>
+                    <th>Dst IP</th>
+                    <th>Proto</th>
+                    <th>Src Port</th>
+                    <th>Dst Port</th>
+                    <th>Size</th>
+                  </tr>
+                </thead>
+                <tbody id="packet-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="summary-cards">
+            <div class="table-card">
+              <h3>Top Source IPs</h3>
+              <ul id="top-source-ips"></ul>
+            </div>
+            <div class="table-card">
+              <h3>Top Destination IPs</h3>
+              <ul id="top-destination-ips"></ul>
+            </div>
+            <div class="table-card">
+              <h3>Top Ports</h3>
+              <ul id="top-ports"></ul>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
