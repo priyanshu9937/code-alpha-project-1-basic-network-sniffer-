@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: basic-network-sniffer
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: MAX_PACKET_BUFFER
+        value: "1000"
+      - key: MAX_REPORT_SIZE
+        value: "5000"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: CAPTURE_DIRECTORY
+        value: captures
+      - key: REPORT_DIRECTORY
+        value: reports

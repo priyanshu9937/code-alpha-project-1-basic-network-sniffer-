@@ -1,4 +1,5 @@
-const API_BASE = "http://localhost:8000/api";
+const API_BASE = `${window.location.origin}/api`;
+const WEBSOCKET_URL = `${window.location.protocol === "https:" ? "wss" : "ws"}://${window.location.host}/ws/packets`;
 let websocket = null;
 let paused = false;
 let allPackets = [];
@@ -212,7 +213,7 @@ async function connectWebSocket() {
     websocket.close();
   }
 
-  websocket = new WebSocket("ws://localhost:8000/ws/packets");
+  websocket = new WebSocket(WEBSOCKET_URL);
   websocket.onopen = () => {
     ui.connectionStatus.textContent = "Connected";
   };
